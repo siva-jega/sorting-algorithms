@@ -1,23 +1,16 @@
+CXX      = g++
+CXXFLAGS = -g -Wall -std=c++17
+PROGRAMS = bubblesort mergesort findlargest compare_arg
 
-CC = g++
-CFLAGS  = -g -Wall
+all: $(PROGRAMS)
 
-build: all
-	
- all : bubblesort.o compare_arg.o findlargest.o mergesort.o
-	$(CC) $(CFLAGS) bubblesort.o -o bubblesort
-	$(CC) $(CFLAGS) compare_arg.o -o compare_arg
-	$(CC) $(CFLAGS) findlargest.o -o findlargest
-	$(CC) $(CFLAGS) mergesort.o -o mergesort
+%: %.cpp
+	$(CXX) $(CXXFLAGS) $< -o $@
 
-bubblesort.o : bubblesort.cpp
-	$(CC) $(CFLAGS) bubblesort.cpp -c
+run: all
+	@for p in $(PROGRAMS); do echo "== $$p"; ./$$p; done
 
-compare_arg.o : compare_arg.o
-	$(CC) $(CFLAGS) compare_arg.cpp -c
+clean:
+	rm -f $(PROGRAMS) *.o
 
-findlargest.o : findlargest.o
-	$(CC) $(CFLAGS) findlargest.cpp -c
-
-mergesort.o : mergesort.o
-	$(CC) $(CFLAGS) mergesort.cpp -c
+.PHONY: all run clean

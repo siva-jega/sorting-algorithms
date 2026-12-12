@@ -1,6 +1,20 @@
 # sorting-algorithms
-this is a collection of array based functions/files as part of my C++ interviews.
 
-There is a Makfile.
+> **Archived learning project (2020).** Kept for reference; see my [current work](https://github.com/siva-jega).
 
-To build all run `make`
+Small C++ programs I wrote while preparing for C++ interviews:
+
+| Program | What it shows |
+|---|---|
+| `bubblesort` | Bubble sort on an integer array |
+| `mergesort` | Recursive merge sort |
+| `findlargest` | Linear scan for the largest element |
+| `compare_arg` | Function overloading: the larger of two ints, the longer of two strings |
+
+## Build and run
+
+```bash
+make        # builds all four programs
+make run    # builds and runs each one
+make clean
+```

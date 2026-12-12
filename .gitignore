@@ -33,3 +33,9 @@
 
 # IDE
 vscode/*
+
+# Built programs
+bubblesort
+mergesort
+findlargest
+compare_arg
