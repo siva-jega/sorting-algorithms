@@ -1,11 +1,14 @@
 #include <iostream>
+#include <stdexcept>
 using namespace std;
 
 template <typename T>
 T findlargest(T *arr, int arrlength)
 {
-    T res = 0;
-    for (int i = 0; i < arrlength; i++)
+    if (arr == nullptr || arrlength <= 0)
+        throw invalid_argument("findlargest requires at least one value");
+    T res = arr[0];
+    for (int i = 1; i < arrlength; i++)
     {
         if (res < arr[i])
         {

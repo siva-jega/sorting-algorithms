@@ -16,5 +16,6 @@ Small C++ programs I wrote while preparing for C++ interviews:
 ```bash
 make        # builds all four programs
 make run    # builds and runs each one
+python3 test_examples.py  # checks all four outputs
 make clean
 ```

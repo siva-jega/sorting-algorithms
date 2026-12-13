@@ -1,6 +1,6 @@
 /**
  *  Author : Sivakumar Jegatheesan
- *  Bubble sort performs O(n)(n-1)
+ *  Bubble sort takes O(n^2) time and O(1) extra space.
  * 
  * */
 
@@ -34,10 +34,10 @@ void bubblesort(int *arr, int arrlength)
 {
     for (int i = 0; i < arrlength; i++)
     {
-        // Decrementing one for every iteration as the last two is already sorted
-        for (int j = 0; j < arrlength - i; j++)
+        // The last i values are already in their final positions.
+        for (int j = 1; j < arrlength - i; j++)
         {
-            if (j && arr[j] < arr[j - 1])
+            if (arr[j] < arr[j - 1])
             {
                 //Swapping current elm with previous elm
                 int temp = arr[j];

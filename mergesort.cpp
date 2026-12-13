@@ -1,10 +1,7 @@
 /**
  *  Author : Sivakumar Jegatheesan
- *  Merge sort performs O(log(n))
- *  1. Given array is split into smallest part
- *  2. Once they reach the smallest unit they are merged back
- *  3. The advantage here is both left and right are sorted array
- *  4. So we avoid the n of n iteration overy both arrays
+ *  Merge sort takes O(n log n) time and O(n) temporary space.
+ *  Each of the O(log n) levels merges n elements in total.
  * */
 
 /**
@@ -13,6 +10,7 @@
  * */
 
 #include <iostream>
+#include <vector>
 
 using namespace std;
 
@@ -34,13 +32,13 @@ void merge(int *arr, int left, int mid, int right)
 {
     /* Create a new left array and copy from original array */
     int newleft = mid - left + 1;
-    int leftarr[newleft];
+    vector<int> leftarr(newleft);
     for (int i = 0; i < newleft; i++)
         leftarr[i] = arr[left + i];
 
     /* Create a new right array and copy from original array */
     int newright = right - mid;
-    int rightarr[newright];
+    vector<int> rightarr(newright);
     for (int j = 0; j < newright; j++)
         rightarr[j] = arr[mid + 1 + j];
 
@@ -60,7 +58,7 @@ void merge(int *arr, int left, int mid, int right)
             arr[arraycounter] = rightarr[rightcounter];
             rightcounter++; //right array elm copied. Increment rightcounter
         }
-        arraycounter++; //One successful copy to riginal array. Increment array counter
+        arraycounter++;
     }
 
     //copy all extra elm in left array to original array if any
